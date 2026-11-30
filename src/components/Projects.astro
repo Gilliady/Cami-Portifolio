@@ -172,7 +172,9 @@ function applyColsOverride(baseClasses: string, rawCols?: string): string {
       const filterGroups = project.filterGroups && project.filterGroups.length > 0
         ? project.filterGroups
         : [getFilterGroup(project.category)];
-      const isVideo = project.type === 'video' || project.hasPlay || Boolean(project.videoUrl);
+      const isVideo =
+        project.type === 'video' ||
+        (project.type !== 'image' && project.type !== 'gallery' && (project.hasPlay || Boolean(project.videoUrl)));
       const projectType = isVideo
         ? 'video'
         : project.type === 'gallery' || (project.gallery && project.gallery.length > 0)
@@ -239,7 +241,9 @@ function applyColsOverride(baseClasses: string, rawCols?: string): string {
       const filterGroups = project.filterGroups && project.filterGroups.length > 0
         ? project.filterGroups
         : [getFilterGroup(project.category)];
-      const isVideo = project.type === 'video' || project.hasPlay || Boolean(project.videoUrl);
+      const isVideo =
+        project.type === 'video' ||
+        (project.type !== 'image' && project.type !== 'gallery' && (project.hasPlay || Boolean(project.videoUrl)));
       const projectType = isVideo
         ? 'video'
         : project.type === 'gallery' || (project.gallery && project.gallery.length > 0)

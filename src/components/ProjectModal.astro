@@ -12,7 +12,7 @@
   <!-- Modal Card Frame -->
   <div
     id="modal-container"
-    class="relative w-full max-w-5xl max-h-[92vh] bg-[#161616] rounded-2xl sm:rounded-3xl border border-neutral-700/80 shadow-2xl overflow-hidden transform scale-[0.94] translate-y-3 transition-[max-width,width,height,transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col"
+    class="relative w-full max-w-6xl max-h-[92vh] bg-[#161616] rounded-2xl sm:rounded-3xl border border-neutral-700/80 shadow-2xl overflow-hidden transform scale-[0.94] translate-y-3 transition-[max-width,width,height,transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col"
   >
     <!-- Close Button -->
     <button
@@ -31,14 +31,14 @@
       <!-- Media Stage (Left column for image/gallery, Full top for video) -->
       <div
         id="modal-media-stage"
-        class="relative w-full md:w-[58%] aspect-[16/9] md:aspect-auto md:min-h-[460px] md:max-h-[82vh] bg-[#0b0b0b] overflow-hidden flex items-center justify-center p-2 sm:p-4 shrink-0 transition-[width,height,min-height,max-height,padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        class="relative w-full md:w-[64%] aspect-[16/9] md:aspect-auto md:min-h-[540px] md:max-h-[86vh] bg-[#0b0b0b] overflow-hidden flex items-center justify-center p-1.5 sm:p-3 shrink-0 transition-[width,height,min-height,max-height,padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
       >
         <!-- Image Preview (single image or selected gallery image) -->
         <img
           id="modal-image"
           src=""
           alt="Project Preview"
-          class="w-full h-full max-h-[60vh] md:max-h-[76vh] object-contain"
+          class="w-full h-full max-h-[65vh] md:max-h-[82vh] object-contain"
         />
 
         <!-- Video Player (direct MP4/WebM) -->
@@ -64,7 +64,7 @@
       <!-- Info / Gallery Column (Right column for image/gallery, Bottom for video) -->
       <div
         id="modal-info-column"
-        class="w-full md:w-[42%] p-4 sm:p-6 flex flex-col justify-between gap-4 bg-[#161616] md:max-h-[82vh] overflow-y-auto transition-[width,max-height,padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        class="w-full md:w-[36%] p-4 sm:p-6 flex flex-col justify-between gap-4 bg-[#161616] md:max-h-[86vh] overflow-y-auto transition-[width,max-height,padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
       >
         <!-- Gallery Bento Box (only shown when type === 'gallery') -->
         <div
@@ -207,27 +207,27 @@
     if (!modalContainer || !modalLayout || !modalMediaStage || !modalInfoColumn || !modalGalleryBento || !modalTextCard) return;
 
     if (mode === 'video') {
-      modalContainer.classList.remove('max-w-5xl');
+      modalContainer.classList.remove('max-w-6xl');
       modalContainer.classList.add('max-w-3xl');
 
       modalLayout.classList.remove('md:flex-row');
 
-      modalMediaStage.classList.remove('md:w-[58%]', 'md:aspect-auto', 'md:min-h-[460px]', 'md:max-h-[82vh]', 'p-2', 'sm:p-4');
+      modalMediaStage.classList.remove('md:w-[64%]', 'md:aspect-auto', 'md:min-h-[540px]', 'md:max-h-[86vh]', 'p-1.5', 'sm:p-3');
       modalMediaStage.classList.add('sm:aspect-[16/10]', 'p-0');
 
-      modalInfoColumn.classList.remove('md:w-[42%]', 'md:max-h-[82vh]');
+      modalInfoColumn.classList.remove('md:w-[36%]', 'md:max-h-[86vh]');
       modalGalleryBento.classList.add('hidden');
       modalTextCard.classList.remove('mt-auto');
     } else {
       modalContainer.classList.remove('max-w-3xl');
-      modalContainer.classList.add('max-w-5xl');
+      modalContainer.classList.add('max-w-6xl');
 
       modalLayout.classList.add('md:flex-row');
 
       modalMediaStage.classList.remove('sm:aspect-[16/10]', 'p-0');
-      modalMediaStage.classList.add('md:w-[58%]', 'md:aspect-auto', 'md:min-h-[460px]', 'md:max-h-[82vh]', 'p-2', 'sm:p-4');
+      modalMediaStage.classList.add('md:w-[64%]', 'md:aspect-auto', 'md:min-h-[540px]', 'md:max-h-[86vh]', 'p-1.5', 'sm:p-3');
 
-      modalInfoColumn.classList.add('md:w-[42%]', 'md:max-h-[82vh]');
+      modalInfoColumn.classList.add('md:w-[36%]', 'md:max-h-[86vh]');
       modalTextCard.classList.add('mt-auto');
 
       if (mode === 'gallery') {
