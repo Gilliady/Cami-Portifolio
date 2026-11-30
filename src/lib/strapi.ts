@@ -149,7 +149,7 @@ export async function getPortfolioProjects(locale: 'pt' | 'en' = 'pt'): Promise<
       const resolvedType: 'image' | 'video' | 'gallery' =
         rawType === 'gallery' || rawType === 'galery' || (rawType !== 'video' && galleryUrls.length > 0)
           ? 'gallery'
-          : rawType === 'video' || Boolean(resolvedVideoUrl) || Boolean(data.hasPlay)
+          : rawType === 'video' || Boolean(resolvedVideoUrl)
             ? 'video'
             : 'image';
 
@@ -162,7 +162,7 @@ export async function getPortfolioProjects(locale: 'pt' | 'en' = 'pt'): Promise<
         type: resolvedType,
         videoUrl: resolvedVideoUrl,
         gallery: galleryUrls.length > 0 ? galleryUrls : undefined,
-        hasPlay: resolvedType === 'video' || Boolean(data.hasPlay),
+        hasPlay: resolvedType === 'video',
         hasAwards: Boolean(data.hasAwards),
         filterGroups: filterGroups.length > 0 ? filterGroups : undefined,
         cols: data.cols || defaultContent[locale].projects.items[index]?.cols,
