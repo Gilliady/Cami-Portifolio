@@ -38,6 +38,14 @@ const en = contentEn || {
 };
 
 const aboutPortrait = pt.portrait || en.portrait || '/images/about_camila.webp';
+const isCustomImagePortrait =
+  aboutPortrait !== '/images/about_camila.webp' &&
+  !/\.(mp4|webm|mov)(\?.*)?$/i.test(aboutPortrait);
+const aboutVideoSrc = isCustomImagePortrait
+  ? null
+  : aboutPortrait === '/images/about_camila.webp'
+    ? '/videos/about_camila.mp4'
+    : aboutPortrait;
 ---
 
 <section id="about" class="reveal-section relative w-full min-h-[100svh] flex flex-col justify-center py-12 md:py-20 lg:py-24 overflow-hidden">
@@ -52,20 +60,36 @@ const aboutPortrait = pt.portrait || en.portrait || '/images/about_camila.webp';
       <!-- Layered Image + Overlapping Texts -->
       <div class="relative w-full flex flex-col items-center pb-4">
         
-        <!-- 1. Image About: scaled proportionally for mobile with float + glitch -->
+        <!-- 1. Image/Video About: scaled proportionally for mobile with float -->
         <div class="relative w-[320px] h-[425px] sm:w-[370px] sm:h-[490px] rounded-[41px] overflow-hidden flex items-center justify-center mt-6 about-float-wrap">
-          <img
-            src={aboutPortrait}
-            alt="Camila Ferreira - Adobe Creative Suite profile"
-            class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]"
-            loading="lazy"
-          />
-          <div class="about-glitch-layer about-glitch-1 z-10" aria-hidden="true">
-            <img src={aboutPortrait} alt="" class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]" />
-          </div>
-          <div class="about-glitch-layer about-glitch-2 z-10" aria-hidden="true">
-            <img src={aboutPortrait} alt="" class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]" />
-          </div>
+          {aboutVideoSrc ? (
+            <video
+              src={aboutVideoSrc}
+              poster="/images/about_camila.webp"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="Camila Ferreira - Adobe Creative Suite profile"
+              class="w-full h-full object-cover [mask-image:radial-gradient(ellipse_92%_92%_at_50%_50%,black_78%,transparent_100%)]"
+            />
+          ) : (
+            <>
+              <img
+                src={aboutPortrait}
+                alt="Camila Ferreira - Adobe Creative Suite profile"
+                class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]"
+                loading="lazy"
+              />
+              <div class="about-glitch-layer about-glitch-1 z-10" aria-hidden="true">
+                <img src={aboutPortrait} alt="" class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]" />
+              </div>
+              <div class="about-glitch-layer about-glitch-2 z-10" aria-hidden="true">
+                <img src={aboutPortrait} alt="" class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]" />
+              </div>
+            </>
+          )}
         </div>
 
         <!-- 2. Overlapping Heading: ABOUT / SOBRE -->
@@ -146,21 +170,37 @@ const aboutPortrait = pt.portrait || en.portrait || '/images/about_camila.webp';
       </div>
     </div>
 
-    <!-- MIDDLE/RIGHT COLUMN: Portrait with Adobe Badges (float + glitch) -->
+    <!-- MIDDLE/RIGHT COLUMN: Portrait with Adobe Badges (float) -->
     <div class="flex justify-center items-center shrink-0">
       <div class="relative md:w-[283px] md:h-[376px] lg:w-[455px] lg:h-[605px] 2xl:w-[600px] 2xl:h-[792px] about-float-wrap">
-        <img
-          src={aboutPortrait}
-          alt="Camila Ferreira - Adobe Creative Suite profile"
-          class="relative z-10 w-full h-full object-contain drop-shadow-2xl [clip-path:inset(0_8px_0_0)]"
-          loading="lazy"
-        />
-        <div class="about-glitch-layer about-glitch-1 z-20" aria-hidden="true">
-          <img src={aboutPortrait} alt="" class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]" />
-        </div>
-        <div class="about-glitch-layer about-glitch-2 z-20" aria-hidden="true">
-          <img src={aboutPortrait} alt="" class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]" />
-        </div>
+        {aboutVideoSrc ? (
+          <video
+            src={aboutVideoSrc}
+            poster="/images/about_camila.webp"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+            aria-label="Camila Ferreira - Adobe Creative Suite profile"
+            class="relative z-10 w-full h-full object-contain drop-shadow-2xl [mask-image:radial-gradient(ellipse_92%_92%_at_50%_50%,black_78%,transparent_100%)]"
+          />
+        ) : (
+          <>
+            <img
+              src={aboutPortrait}
+              alt="Camila Ferreira - Adobe Creative Suite profile"
+              class="relative z-10 w-full h-full object-contain drop-shadow-2xl [clip-path:inset(0_8px_0_0)]"
+              loading="lazy"
+            />
+            <div class="about-glitch-layer about-glitch-1 z-20" aria-hidden="true">
+              <img src={aboutPortrait} alt="" class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]" />
+            </div>
+            <div class="about-glitch-layer about-glitch-2 z-20" aria-hidden="true">
+              <img src={aboutPortrait} alt="" class="w-full h-full object-contain [clip-path:inset(0_8px_0_0)]" />
+            </div>
+          </>
+        )}
       </div>
     </div>
 
